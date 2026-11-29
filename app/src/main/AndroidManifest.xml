@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Necesario para que Retrofit pueda conectarse a la API de Render -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- android:name: la clase Application que se crea al arrancar (inicializa AppContainer) -->
     <application
+        android:name=".NotasApplication"
         android:allowBackup="true"
         android:icon="@android:drawable/sym_def_app_icon"
         android:label="@string/app_name"

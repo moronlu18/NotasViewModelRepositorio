@@ -1,0 +1,11 @@
+# Blueprint de Render: despliega la carpeta api-render como Web Service gratuito.
+# En Render: New > Blueprint > selecciona este repositorio.
+services:
+  - type: web
+    name: notas-api-deint
+    runtime: node
+    plan: free
+    rootDir: api-render
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /

@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "NotasSinViewModel"
+rootProject.name = "NotasViewModelRepositorio"
 include(":app")

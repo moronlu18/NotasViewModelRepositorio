@@ -1,7 +1,37 @@
 <resources>
-    <string name="app_name">Notas (sin ViewModel)</string>
-    <string name="new_note">Nueva nota</string>
-    <string name="add">Añadir</string>
-    <string name="no_notes">No hay notas todavía</string>
-    <string name="warning_rotation">Gira el dispositivo o cambia a modo oscuro: las notas que escribas aquí se perderán, porque viven dentro del composable y no en un ViewModel.</string>
+    <string name="app_name">Notas</string>
+    <string name="back">Volver</string>
+    <string name="progress_message">Cargando...</string>
+
+    <!-- Pantallas -->
+    <string name="list_title">Mis notas</string>
+    <string name="add_title">Nueva nota</string>
+    <string name="detail_title">Detalle de la nota</string>
+    <string name="add_note">Añadir nota</string>
+    <string name="no_data_list">No hay notas. Pulsa + para crear una.</string>
+    <string name="note_not_found">La nota no existe</string>
+
+    <!-- Borrar -->
+    <string name="delete_title">Borrar nota</string>
+    <string name="delete_message">¿Seguro que quieres borrar la nota «%1$s»?</string>
+    <string name="delete">Borrar</string>
+    <string name="cancel">Cancelar</string>
+
+    <!-- Campos -->
+    <string name="id">ID</string>
+    <string name="title">Título</string>
+    <string name="content">Contenido</string>
+    <string name="save">Guardar</string>
+
+    <!-- Errores de validación (NoteError) -->
+    <string name="error_id_empty">El ID no puede estar vacío</string>
+    <string name="error_id_not_valid">El ID debe ser un número mayor que 0</string>
+    <string name="error_id_duplicate">Ya existe una nota con ese ID</string>
+    <string name="error_title_empty">El título no puede estar vacío</string>
+    <string name="error_title_duplicate">Ya existe una nota con ese título</string>
+
+    <!-- Errores de los repositorios (NoteException) -->
+    <string name="error_duplicate">Ya existe una nota con ese ID o título</string>
+    <string name="error_network">No se ha podido conectar con el servidor. Comprueba tu conexión.</string>
+    <string name="error_unknown">Se ha producido un error inesperado</string>
 </resources>

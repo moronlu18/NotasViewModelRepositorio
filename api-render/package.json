@@ -1,0 +1,15 @@
+{
+  "name": "notas-api-deint",
+  "version": "1.0.0",
+  "description": "API REST de notas en memoria para el ejercicio NotasViewModelRepositorio de DEINT",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "4.21.2"
+  }
+}

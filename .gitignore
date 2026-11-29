@@ -9,3 +9,6 @@
 .externalNativeBuild/
 .cxx/
 .kotlin/
+
+# API de Render: dependencias de Node (se instalan con npm install)
+node_modules/
