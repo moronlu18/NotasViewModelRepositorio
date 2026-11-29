@@ -19,6 +19,8 @@
 
     <!-- Campos -->
     <string name="id">ID</string>
+    <!-- %1$d: el número de la nota -->
+    <string name="note_id">ID: %1$d</string>
     <string name="title">Título</string>
     <string name="content">Contenido</string>
     <string name="save">Guardar</string>

@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
@@ -21,6 +22,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.unit.dp
 import com.example.notas.R
+import com.example.notas.domain.error.NoteException
 import com.example.notas.di.AppContainer
 import com.example.notas.domain.model.Note
 import com.example.notas.ui.base.composables.BackTopBar
@@ -61,14 +63,16 @@ fun DetailNoteScreen(
 
 /**
  * PANTALLA DETALLE (stateless): decide qué dibujar según el estado.
- * Recibe solo uiState y uiActions.
+ * Recibe solo uiState y uiActions (y un modifier, como todo composable sin estado).
  */
 @Composable
 fun DetailNoteContent(
     uiState: DetailNoteUiState,
-    uiActions: DetailNoteActions
+    uiActions: DetailNoteActions,
+    modifier: Modifier = Modifier
 ) {
     Scaffold(
+        modifier = modifier,
         topBar = { BackTopBar(stringResource(R.string.detail_title), uiActions.onBack) }
     ) { innerPadding ->
         Box(
@@ -79,36 +83,49 @@ fun DetailNoteContent(
             when {
                 uiState.progress == ProgressState.IsLoading -> LoadingUi()
                 // Si el repositorio devolvió BaseResult.Error mostramos su texto
+                // (si la nota no existe, llega aquí como NoteException.NotFound)
                 uiState.error != null -> Text(
                     text = stringResource(uiState.error.toStringRes()),
                     color = MaterialTheme.colorScheme.error,
                     modifier = Modifier.align(Alignment.Center).padding(16.dp)
                 )
+                // Protección: con el ViewModel actual no se llega aquí, porque al terminar
+                // de cargar siempre hay nota o error. Solo pasaría con un estado mal construido.
                 uiState.note == null -> Text(
                     text = stringResource(R.string.note_not_found),
                     modifier = Modifier.align(Alignment.Center)
                 )
-                else -> NoteDetail(uiState.note)
+                else -> NoteDetail(
+                    note = uiState.note,
+                    modifier = Modifier.padding(16.dp)
+                )
             }
         }
     }
 }
 
-/** Los datos de la nota en modo lectura. */
+/**
+ * Los datos de la nota en modo lectura.
+ *
+ * @param scrollState posición del scroll. Es estado visual elevado (state hoisting):
+ *        por defecto lo crea el propio composable con rememberScrollState(), pero quien
+ *        lo llama puede pasar el suyo (por ejemplo, para volver arriba desde fuera).
+ */
 @Composable
-fun NoteDetail(note: Note) {
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(16.dp)
-    ) {
+fun NoteDetail(
+    note: Note,
+    modifier: Modifier = Modifier,
+    scrollState: ScrollState = rememberScrollState()
+) {
+    Card(modifier = modifier.fillMaxWidth()) {
         Column(
             Modifier
                 .padding(16.dp)
-                .verticalScroll(rememberScrollState()) // por si el contenido es largo
+                .verticalScroll(scrollState) // por si el contenido es largo
         ) {
             Text(
-                text = "${stringResource(R.string.id)}: ${note.id}",
+                // Texto con formato en strings.xml: "ID: %1$d" (se puede traducir entero)
+                text = stringResource(R.string.note_id, note.id),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary
             )
@@ -126,12 +143,37 @@ fun NoteDetail(note: Note) {
     }
 }
 
-@Preview(showBackground = true)
+// Al ser DetailNoteContent un composable sin estado, se puede previsualizar
+// cualquier situación sin ViewModel: nota cargada, cargando y error.
+
+@Preview(showBackground = true, name = "Nota cargada")
 @Composable
 fun DetailNoteContentPreview() {
     MaterialTheme {
         DetailNoteContent(
             uiState = DetailNoteUiState(note = Note(2, "Compra", "Leche, pan y huevos")),
+            uiActions = DetailNoteActions(onBack = {})
+        )
+    }
+}
+
+@Preview(showBackground = true, name = "Cargando")
+@Composable
+fun DetailNoteContentLoadingPreview() {
+    MaterialTheme {
+        DetailNoteContent(
+            uiState = DetailNoteUiState(progress = ProgressState.IsLoading),
+            uiActions = DetailNoteActions(onBack = {})
+        )
+    }
+}
+
+@Preview(showBackground = true, name = "Error: la nota no existe")
+@Composable
+fun DetailNoteContentErrorPreview() {
+    MaterialTheme {
+        DetailNoteContent(
+            uiState = DetailNoteUiState(error = NoteException.NotFound(7)),
             uiActions = DetailNoteActions(onBack = {})
         )
     }
